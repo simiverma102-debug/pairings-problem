@@ -1,7 +1,15 @@
 def find_pairs(num_string):
-  # Write your solution here!
-  pass
+  pairs = set()
+  numbers = list(map(int, num_string.split()))
 
+  for i in range(len(numbers)):
+    for j in range(i+1, len(numbers)):
+      if numbers[i] < numbers[j]:
+        pairs.add((numbers[i],numbers[j]))
+      else:
+        pairs.add((numbers[j],numbers[i]))  
+      
+  return pairs        
 
 # Test cases
 assert find_pairs("7 3 99") == {(7, 99), (3, 7), (3, 99)}
